@@ -1,66 +1,41 @@
-## Foundry
+## ERC20
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+**The test environment is supported by Foundry**
 
-Foundry consists of:
+This project is intended to implement ERC20 standard using solidity from scratch. 
+The key function of ERC20 includes 
+- constructor, 
+- transfer, 
+- burn, 
+- mint, 
+- approve, 
+- transferFrom, 
+- increaseAllowance, 
+- decreaseAllowance， 
+- permit. \
+Also, to evaluate the correctness of my contract, I also designed a few functions to test them.
+### Project Structure
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+```src/ 
+  ├── Counter.sol
+  ├── MaliciousSpender.sol
+  ├── HomeworkERC20.sol
+  ├── ReentrancyAttacker.sol
 
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
+test/
+  ├── Counter.t.sol
+  ├── HomeworkERC20.t.sol
 ```
+### Setup
 
-### Test
+Install dependencies:
 
-```shell
-$ forge test
+```bash
+forge install
+forge test -vvv
 ```
+## Tech Stack
 
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+```- Solidity ^0.8.20
+- Foundry
+- OpenZeppelin Contracts
